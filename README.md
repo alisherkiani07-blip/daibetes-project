@@ -1,1 +1,0 @@
-# daibetes-project
