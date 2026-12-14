@@ -4,14 +4,19 @@ import streamlit as st
 
 st.set_page_config(page_title="Diabetes Prediction", page_icon="🩺", layout="centered")
 
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # ---------- Load model & scaler ----------
 @st.cache_resource
 def load_artifacts():
-    with open("model.pkl", "rb") as f:
+    with open(os.path.join(BASE_DIR, "model.pkl"), "rb") as f:
         model = pickle.load(f)
-    with open("scaler.pkl", "rb") as f:
+    with open(os.path.join(BASE_DIR, "scaler.pkl"), "rb") as f:
         scaler = pickle.load(f)
     return model, scaler
+
 
 
 try:
